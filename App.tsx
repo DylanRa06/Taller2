@@ -1,20 +1,32 @@
+import 'react-native-gesture-handler';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import MenuLateral from './src/navigators/DrawerNavigator';
+import DetallePecho from './src/screens/ChestDetailScreen';
+import type { RutasPila } from './src/navigators/tipos';
 
-export default function App() {
+const Pila = createNativeStackNavigator<RutasPila>();
+
+export default function Aplicacion() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <GestureHandlerRootView style={estilos.contenedor}>
+      <SafeAreaProvider>
+        <NavigationContainer>
+          <StatusBar style="dark" />
+          <Pila.Navigator screenOptions={{ headerTintColor: '#0866d9', headerTitleAlign: 'center', animation: 'slide_from_right' }}>
+            {/* El menú lateral ya tiene encabezado: ocultamos el de la pila. */}
+            <Pila.Screen name="MenuPrincipal" component={MenuLateral} options={{ headerShown: false }} />
+            {/* Fuera del Drawer y las Tabs: el detalle cubre ambos. */}
+            <Pila.Screen name="DetallePecho" component={DetallePecho} options={{ title: 'Rutina de Pecho' }} />
+          </Pila.Navigator>
+        </NavigationContainer>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+const estilos = StyleSheet.create({ contenedor: { flex: 1 } });
