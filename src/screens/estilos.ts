@@ -1,6 +1,17 @@
 import { StyleSheet } from 'react-native';
 
 export const estilos = StyleSheet.create({
+  flexible: { flex: 1 },
+  lista: { flexGrow: 1, padding: 20, paddingBottom: 100, gap: 16, alignItems: 'center' },
+  presentacion: { alignItems: 'center', gap: 10, marginBottom: 8 },
+  acciones: { flexDirection: 'row', gap: 16, justifyContent: 'center', flexWrap: 'wrap' },
+  botonIcono: { minWidth: 64, minHeight: 48, padding: 8, gap: 4, alignItems: 'center', borderRadius: 12, backgroundColor: '#f4f7fc' },
+  etiquetaAccion: { fontSize: 12, color: '#334155' },
+  duracion: { fontSize: 23, fontWeight: 'bold', color: '#0866d9' },
+  botonFlotante: { position: 'absolute', bottom: 24, right: 24, width: 60, height: 60, borderRadius: 30, backgroundColor: '#0866d9', alignItems: 'center', justifyContent: 'center', elevation: 5 },
+  formulario: { flexGrow: 1, padding: 24, gap: 14, width: '100%', maxWidth: 600, alignSelf: 'center' },
+  etiqueta: { fontSize: 16, fontWeight: '600', color: '#142337' },
+  entrada: { backgroundColor: '#ffffff', borderWidth: 1, borderColor: '#a9b9ce', borderRadius: 12, padding: 14, fontSize: 17, color: '#142337', minHeight: 50 },
   pantalla: { flex: 1, backgroundColor: '#f4f7fc' },
   centrado: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 16 },
   contenido: { padding: 20, gap: 16, alignItems: 'center' },

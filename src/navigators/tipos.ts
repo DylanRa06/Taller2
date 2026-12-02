@@ -7,5 +7,6 @@ export type RutasMenu = {
 };
 export type RutasPila = {
   MenuPrincipal: NavigatorScreenParams<RutasMenu> | undefined;
-  DetallePecho: undefined;
+  Detail: { id: string };
+  AddRoutine: { id?: string } | undefined;
 };
